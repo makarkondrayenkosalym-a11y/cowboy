@@ -14,9 +14,10 @@ public class BanditEntity extends Pillager {
     @Override
     public void tick() {
         super.tick();
+        LivingEntity target = getTarget();
         if (!level().isClientSide && tickCount % 20 == 0
                 && getVehicle() instanceof AbstractHorse horse
-                && getTarget() instanceof LivingEntity target) {
+                && target != null) {
             horse.getNavigation().moveTo(target, 1.12D);
             horse.getLookControl().setLookAt(target, 35.0F, 35.0F);
         }
