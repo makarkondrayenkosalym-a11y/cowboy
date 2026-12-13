@@ -21,7 +21,7 @@ public class CowboyHatItem extends ArmorItem {
     private final Style style;
 
     public CowboyHatItem(Style style) {
-        super(ArmorMaterials.LEATHER, EquipmentSlot.HEAD, new Properties().stacksTo(1));
+        super(ArmorMaterials.LEATHER, ArmorItem.Type.HELMET, new Properties().stacksTo(1));
         this.style = style;
     }
 
