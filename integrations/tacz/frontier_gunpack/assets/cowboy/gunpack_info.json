@@ -1,0 +1,10 @@
+{
+  "version": "0.1.0",
+  "name": "pack.cowboy.frontier.name",
+  "desc": "pack.cowboy.frontier.desc",
+  "license": "All Rights Reserved",
+  "authors": [
+    "Wild West: Dust & Lead"
+  ],
+  "logo": "cowboy:textures/pack.png"
+}

@@ -1,0 +1,31 @@
+{
+  "ads_preset": "tacz:renew",
+  "model": "tacz:gun/taurus500_geo",
+  "texture": "tacz:gun/uv/taurus500",
+  "lod": {
+    "model": "tacz:gun/lod/taurus500",
+    "texture": "tacz:gun/lod/taurus500"
+  },
+  "hud": "tacz:gun/hud/taurus500",
+  "slot": "tacz:gun/slot/taurus500",
+  "animation": "tacz:taurus500",
+  "use_default_animation": "pistol",
+  "state_machine": "tacz:taurus500_state_machine",
+  "player_animator_3rd": "tacz:pistol_default.player_animation",
+  "transform": {
+    "scale": {
+      "thirdperson": [0.6, 0.6, 0.6],
+      "ground": [0.6, 0.6, 0.6],
+      "fixed": [1.2, 1.2, 1.2]
+    }
+  },
+  "iron_zoom": 2,
+  "model_fov": 60,
+  "zoom_model_fov": 45,
+  "sounds": {
+    "draw": "tacz:taurus500/taurus500_draw",
+    "put_away": "tacz:taurus500/taurus500_put_away",
+    "shoot": "tacz:taurus500/taurus500_shoot",
+    "shoot_3p": "tacz:taurus500/taurus500_shoot_3p"
+  }
+}

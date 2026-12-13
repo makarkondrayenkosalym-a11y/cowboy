@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LLL",
+    " P "
+  ],
+  "key": {
+    "L": { "item": "minecraft:leather" },
+    "P": { "item": "minecraft:lead" }
+  },
+  "result": {
+    "item": "cowboy:morgan_hat"
+  }
+}
