@@ -62,7 +62,7 @@ public final class HatPerkEvents {
     @SubscribeEvent
     public static void onMount(EntityMountEvent event) {
         if (!(event.getEntityMounting() instanceof Player player)
-                || !(event.getMount() instanceof AbstractHorse horse)) {
+                || !(event.getEntityBeingMounted() instanceof AbstractHorse horse)) {
             return;
         }
 
