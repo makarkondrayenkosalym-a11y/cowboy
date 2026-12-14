@@ -4,13 +4,13 @@ A standalone Minecraft Forge mod for **Minecraft 1.20.1**, **Forge 47.2.0** and 
 
 ## Current implementation
 
-- Three wearable cowboy hats, each with a separate 3D head model, texture and shaped recipe.
-- Individual hat perks: Prospector (Luck I), Morgan (faster horse and reduced fall damage), Sheriff (conditional Resistance I).
-- Outlaw riders based on the Pillager AI, with their own entity renderer/texture.
-- Rare server-side encounter rolls in desert, savanna and badlands biomes. Groups spawn at a distance, receive a per-player cooldown and use safe-ground checks.
-- Western callouts are sent to the player when an encounter begins.
+- Three wearable cowboy hats with distinct 3D head shapes, 32x32 pixel-art inventory icons and individual 64x32 armour UV textures.
+- Hat perks: Prospector (Luck I), Morgan (15% faster horse and 35% less fall damage), Sheriff (Resistance I while at or below half health).
+- Outlaw riders use Pillager combat AI, a recoloured western outfit texture, a dedicated cowboy-hat render layer and randomized horse coats.
+- Server-side encounter rolls in deserts, savannas and badlands; safe loaded-chunk checks; Peaceful and doMobSpawning respect; persistent per-player cooldowns; nearby-gang duplicate prevention; and a 20-minute outlaw lifetime.
+- Localized encounter shouts in Russian and English.
 - Three western/RDR-inspired advancements.
-- Optional TaCZ revolver pack is built as a separate ZIP; TaCZ is not a dependency of the core mod.
+- Optional TaCZ revolver pack, built separately; TaCZ is not required by the core mod.
 
 ## Recipes
 
@@ -24,16 +24,20 @@ A standalone Minecraft Forge mod for **Minecraft 1.20.1**, **Forge 47.2.0** and 
 
 Use Java 17 and Gradle 8.8:
 
-`gradle build`
+    gradle build
 
 The build produces:
-- `build/libs/wildwest-0.1.0.jar`
-- `build/distributions/WildWest-TaCZ-Gunpack.zip`
+- build/libs/wildwest-0.1.1.jar
+- build/distributions/WildWest-TaCZ-Gunpack.zip
 
-A GitHub Actions workflow builds both files and publishes them as the `wild-west-build` artifact.
+GitHub Actions first runs tools/verify_assets.py, which validates all JSON resources, PNG signatures/CRCs/dimensions, hat models/textures/recipes and the TaCZ gunpack capacity/model links. It then compiles the Forge mod and publishes both archives as the wild-west-build artifact.
 
 ## Optional TaCZ pack
 
-See [integrations/tacz/README.md](integrations/tacz/README.md). The gun pack is separate so the main mod remains playable without TaCZ.
+See integrations/tacz/README.md. The ZIP goes into .minecraft/tacz/; the main mod remains playable without TaCZ.
 
-**Art note:** The first TaCZ integration is compatibility-first and reuses TaCZ's built-in Taurus 500 model, UV texture, animation and sounds. It is not presented as a custom revolver mesh yet; a bespoke western revolver model and reload animation remain an art-pass task.
+**Weapon note:** the Frontier Revolver currently reuses TaCZ's detailed Taurus 500 revolver geometry, texture, cylinder animation and sounds, with a western-named entry and custom balance. It is a five-round model, not a custom Colt Single Action Army mesh. A bespoke western mesh and UV artwork are still a separate art task.
+
+## Testing boundary
+
+CI confirms resource integrity and Java compilation. It does not replace an in-game visual pass; the hat fit, mounted bandit rendering, horse pathing and TaCZ reload animation should still be checked in a real 1.20.1 client/server.
