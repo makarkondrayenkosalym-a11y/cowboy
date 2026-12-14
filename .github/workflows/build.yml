@@ -43,6 +43,9 @@ jobs:
       - name: Verify built archives
         run: python tools/verify_artifacts.py
 
+      - name: Dedicated-server startup smoke test
+        run: python tools/server_smoke.py
+
       - name: Upload distributables
         uses: actions/upload-artifact@v4
         with:
