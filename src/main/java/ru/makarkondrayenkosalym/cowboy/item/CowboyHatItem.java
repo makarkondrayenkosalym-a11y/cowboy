@@ -50,11 +50,10 @@ public class CowboyHatItem extends ArmorItem {
                     ItemStack stack,
                     EquipmentSlot slot,
                     net.minecraft.client.model.HumanoidModel<?> original) {
-                CowboyHatModel model = CowboyHatModel.getInstance();
+                CowboyHatModel model = CowboyHatModel.getInstance(style);
                 model.head.copyFrom(original.head);
                 model.setAllVisible(false);
                 model.head.visible = true;
-                model.hat.visible = false;
                 return model;
             }
         });
