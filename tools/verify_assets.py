@@ -105,7 +105,11 @@ def main() -> int:
         model_path = MAIN / f"assets/cowboy/models/item/{hat}_hat.json"
         item_model = read_json(model_path) or {}
         texture_id = (item_model.get("textures") or {}).get("layer0", "")
-        texture_path = MAIN / "assets" / (texture_id.replace(":", "/", 1) + ".png") if texture_id else None
+        if texture_id and ":" in texture_id:
+            namespace, resource_path = texture_id.split(":", 1)
+            texture_path = MAIN / "assets" / namespace / "textures" / f"{resource_path}.png"
+        else:
+            texture_path = None
         require(texture_path is not None and texture_path.is_file(),
                 f"{hat}: item model points to a missing icon texture")
         icon_key = f"assets/cowboy/textures/item/{hat}_hat.png"
