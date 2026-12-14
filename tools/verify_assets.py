@@ -112,8 +112,8 @@ def main() -> int:
             texture_path = None
         require(texture_path is not None and texture_path.is_file(),
                 f"{hat}: item model points to a missing icon texture")
-        icon_key = f"assets/cowboy/textures/item/{hat}_hat.png"
-        armor_key = f"assets/cowboy/textures/models/armor/{hat}_layer_1.png"
+        icon_key = f"src/main/resources/assets/cowboy/textures/item/{hat}_hat.png"
+        armor_key = f"src/main/resources/assets/cowboy/textures/models/armor/{hat}_layer_1.png"
         require(dimensions.get(icon_key) == (32, 32), f"{hat}: item icon must be a valid 32x32 PNG")
         require(dimensions.get(armor_key) == (64, 32), f"{hat}: armour UV texture must be a valid 64x32 PNG")
 
@@ -121,7 +121,7 @@ def main() -> int:
         result_id = ((recipe.get("result") or {}).get("item"))
         require(result_id == f"cowboy:{hat}_hat", f"{hat}: recipe result does not match its registered item")
 
-    require(dimensions.get("assets/cowboy/textures/entity/bandit.png") == (64, 64),
+    require(dimensions.get("src/main/resources/assets/cowboy/textures/entity/bandit.png") == (64, 64),
             "bandit entity texture must be a valid 64x64 PNG")
 
     pack_display = read_json(TACZ / "assets/cowboy/display/guns/frontier_revolver_display.json") or {}
