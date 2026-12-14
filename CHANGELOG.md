@@ -8,4 +8,4 @@
 - Localized encounter shouts for Russian and English.
 - Made encounter cooldowns persistent per player, respected Peaceful and doMobSpawning, avoided forced chunk loads and duplicate nearby gangs, and gave outlaw mobs a finite lifetime.
 - Corrected the Frontier Revolver to the five-round capacity of the TaCZ Taurus 500 model.
-- Added automated resource validation before Forge compilation.
+- Added automated resource validation before Forge compilation, JAR/ZIP content verification, and a headless dedicated-server startup smoke test.
