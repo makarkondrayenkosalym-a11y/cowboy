@@ -8,7 +8,7 @@
     "announce_to_chat": true,
     "hidden": false
   },
-  "parent": "cowboy:morgan_would_approve",
+  "parent": "minecraft:adventure/root",
   "criteria": {
     "defeat_bandit": {
       "trigger": "minecraft:player_killed_entity",
