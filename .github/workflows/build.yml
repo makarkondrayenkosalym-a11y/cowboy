@@ -40,6 +40,9 @@ jobs:
       - name: Build mod and optional TaCZ pack
         run: gradle build --no-daemon
 
+      - name: Verify built archives
+        run: python tools/verify_artifacts.py
+
       - name: Upload distributables
         uses: actions/upload-artifact@v4
         with:
