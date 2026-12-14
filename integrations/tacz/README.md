@@ -8,6 +8,6 @@ For TaCZ 1.1.4+ on Minecraft 1.20.1, place the ZIP directly in the instance's `.
 
 ## Frontier Revolver
 
-The gun pack registers a separate six-round semi-automatic pistol entry named **Frontier Revolver**. To keep the first integration loadable without bundling TaCZ's assets, it intentionally reuses the built-in Taurus 500 geometry, UV texture, animation, HUD and sounds from the TaCZ default pack. Its ammunition and ballistic tuning are defined by this pack.
+The gun pack registers a five-round semi-automatic revolver named **Frontier Revolver**. It uses TaCZ's built-in Taurus 500 geometry, five-round cylinder animation, UV texture, HUD and firing/reload sounds. The gunpack supplies its own item definition, five-round capacity, ammunition tuning, ballistic balance, recipe and Russian/English names.
 
-That reuse is a compatibility-first placeholder, not a bespoke Colt Single Action Army model. A custom western mesh, UV texture and dedicated reload animation should replace it in a later art pass after they can be validated in the TaCZ in-game viewer.
+This is a compatibility-first western reskin/variant rather than a bespoke Colt Single Action Army model. The Taurus 500 already has a revolver cylinder and a matching five-round reload rig, so the ammo count is deliberately kept at five. A unique western mesh and hand-authored texture remain a later art-pass task.
