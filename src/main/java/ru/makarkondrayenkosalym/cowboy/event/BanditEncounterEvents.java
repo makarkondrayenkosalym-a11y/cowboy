@@ -13,6 +13,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.animal.horse.Horse;
+import net.minecraft.world.entity.animal.horse.Variant;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameRules;
@@ -24,8 +25,6 @@ import ru.makarkondrayenkosalym.cowboy.WildWestMod;
 import ru.makarkondrayenkosalym.cowboy.entity.BanditEntity;
 import ru.makarkondrayenkosalym.cowboy.registry.ModEntities;
 import ru.makarkondrayenkosalym.cowboy.registry.ModItems;
-
-import java.util.List;
 
 @Mod.EventBusSubscriber(modid = WildWestMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class BanditEncounterEvents {
@@ -105,7 +104,7 @@ public final class BanditEncounterEvents {
             float yaw = random.nextFloat() * 360.0F;
             horse.moveTo(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D, yaw, 0.0F);
             horse.setPersistenceRequired();
-            horse.setVariant(random.nextInt(7));
+            horse.setVariant(Variant.values()[random.nextInt(Variant.values().length)]);
 
             bandit.moveTo(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D, yaw, 0.0F);
             bandit.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.EVENT, null, null);
