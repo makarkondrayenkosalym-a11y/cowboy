@@ -40,4 +40,4 @@ See integrations/tacz/README.md. The ZIP goes into .minecraft/tacz/; the main mo
 
 ## Testing boundary
 
-CI confirms resource integrity and Java compilation. It does not replace an in-game visual pass; the hat fit, mounted bandit rendering, horse pathing and TaCZ reload animation should still be checked in a real 1.20.1 client/server.
+CI validates all JSON/PNG resources, compiles the Forge mod, checks the JAR/ZIP contents and starts a dedicated Forge server to its ready state. It does not replace a client-side visual pass; hat fit, mounted bandit rendering and TaCZ reload animation still need to be inspected in a real 1.20.1 game client.
