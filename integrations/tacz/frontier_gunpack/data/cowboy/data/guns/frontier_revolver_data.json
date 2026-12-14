@@ -1,8 +1,12 @@
 {
   "allow_ammo_unload": true,
   "ammo": "tacz:500mag",
-  "ammo_amount": 6,
-  "extended_mag_ammo_amount": [6, 6, 6],
+  "ammo_amount": 5,
+  "extended_mag_ammo_amount": [
+    5,
+    5,
+    5
+  ],
   "force_aim_exit_on_reload": true,
   "rpm": 150,
   "bullet": {
@@ -14,10 +18,22 @@
       "armor_ignore": 0.05,
       "head_shot_multiplier": 1.8,
       "damage_adjust": [
-        { "distance": 28, "damage": 29 },
-        { "distance": 48, "damage": 23 },
-        { "distance": 70, "damage": 16 },
-        { "distance": "infinite", "damage": 11 }
+        {
+          "distance": 28,
+          "damage": 29
+        },
+        {
+          "distance": 48,
+          "damage": 23
+        },
+        {
+          "distance": 70,
+          "damage": 16
+        },
+        {
+          "distance": "infinite",
+          "damage": 11
+        }
       ]
     },
     "speed": 210,
@@ -45,26 +61,70 @@
   "sprint_time": 0.16,
   "weight": 2.4,
   "movement_speed": {
-    "base": 0.0,
+    "base": 0,
     "aim": -0.18,
     "reload": -0.1
   },
   "crawl_recoil_multiplier": 0.75,
-  "fire_mode": ["semi"],
+  "fire_mode": [
+    "semi"
+  ],
   "allow_attachment_types": [],
   "can_crawl": true,
   "can_slide": false,
   "recoil": {
     "pitch": [
-      { "time": 0, "value": [2.4, 2.7] },
-      { "time": 0.12, "value": [1.5, 1.8] },
-      { "time": 0.35, "value": [-0.1, 0.1] },
-      { "time": 0.6, "value": [0, 0] }
+      {
+        "time": 0,
+        "value": [
+          2.4,
+          2.7
+        ]
+      },
+      {
+        "time": 0.12,
+        "value": [
+          1.5,
+          1.8
+        ]
+      },
+      {
+        "time": 0.35,
+        "value": [
+          -0.1,
+          0.1
+        ]
+      },
+      {
+        "time": 0.6,
+        "value": [
+          0,
+          0
+        ]
+      }
     ],
     "yaw": [
-      { "time": 0, "value": [-0.8, 0.8] },
-      { "time": 0.12, "value": [-0.35, 0.35] },
-      { "time": 0.3, "value": [0, 0] }
+      {
+        "time": 0,
+        "value": [
+          -0.8,
+          0.8
+        ]
+      },
+      {
+        "time": 0.12,
+        "value": [
+          -0.35,
+          0.35
+        ]
+      },
+      {
+        "time": 0.3,
+        "value": [
+          0,
+          0
+        ]
+      }
     ]
   },
   "inaccuracy": {
