@@ -2,6 +2,12 @@
 
 A standalone Minecraft Forge mod for **Minecraft 1.20.1**, **Forge 47.2.0** and **Java 17**.
 
+## Download
+
+**[Download the ready-to-install Forge JAR](https://raw.githubusercontent.com/makarkondrayenkosalym-a11y/cowboy/feature/initial-wild-west-mod/releases/wildwest-0.1.1.jar)**
+
+Put the JAR into the `mods` folder of your Forge 1.20.1 instance. The optional TaCZ pack is separate and is not required by the core mod.
+
 ## Current implementation
 
 - Three wearable cowboy hats with distinct 3D head shapes, 32x32 pixel-art inventory icons and individual 64x32 armour UV textures.
@@ -27,14 +33,14 @@ Use Java 17 and Gradle 8.8:
     gradle build
 
 The build produces:
-- build/libs/wildwest-0.1.1.jar
-- build/distributions/WildWest-TaCZ-Gunpack.zip
+- `build/libs/wildwest-0.1.1.jar`
+- `build/distributions/WildWest-TaCZ-Gunpack.zip`
 
-GitHub Actions first runs tools/verify_assets.py, which validates all JSON resources, PNG signatures/CRCs/dimensions, hat models/textures/recipes and the TaCZ gunpack capacity/model links. It then compiles the Forge mod and publishes both archives as the wild-west-build artifact.
+After successful validation, GitHub Actions copies the JAR into `releases/wildwest-0.1.1.jar` and commits it to the branch, where it can be downloaded directly from this repository. CI also publishes a temporary ZIP artifact containing both files.
 
 ## Optional TaCZ pack
 
-See integrations/tacz/README.md. The ZIP goes into .minecraft/tacz/; the main mod remains playable without TaCZ.
+See [integrations/tacz/README.md](integrations/tacz/README.md). The ZIP goes into `.minecraft/tacz/`; the main mod remains playable without TaCZ.
 
 **Weapon note:** the Frontier Revolver currently reuses TaCZ's detailed Taurus 500 revolver geometry, texture, cylinder animation and sounds, with a western-named entry and custom balance. It is a five-round model, not a custom Colt Single Action Army mesh. A bespoke western mesh and UV artwork are still a separate art task.
 
