@@ -61,12 +61,21 @@ jobs:
             git push origin "HEAD:${BRANCH_NAME}"
           fi
 
-      - name: Upload distributables
+      - name: Upload the Minecraft mod JAR only
         uses: actions/upload-artifact@v4
         with:
-          name: wild-west-build
-          path: |
-            build/libs/*.jar
-            build/distributions/*.zip
+          name: wildwest-0.1.1.jar
+          path: build/libs/wildwest-0.1.1.jar
           if-no-files-found: error
           retention-days: 14
+
+      - name: Show download instructions
+        run: |
+          {
+            echo "## Wild West 0.1.1 — готовый мод"
+            echo ""
+            echo "Скачай единственный артефакт **wildwest-0.1.1.jar** внизу страницы этого запуска Actions."
+            echo "GitHub упаковывает Actions-артефакты в ZIP; внутри находится только один файл `wildwest-0.1.1.jar`."
+            echo ""
+            echo "Извлеки JAR и положи его в папку `mods` Minecraft Forge 1.20.1."
+          } >> "$GITHUB_STEP_SUMMARY"
