@@ -1,0 +1,19 @@
+{
+  "item.cowboy.prospector_hat": "Шляпа старателя",
+  "item.cowboy.morgan_hat": "Шляпа Моргана",
+  "item.cowboy.sheriff_hat": "Шляпа шерифа",
+  "entity.cowboy.bandit": "Бандит",
+  "tooltip.cowboy.prospector": "Удача I, пока шляпа надета.",
+  "tooltip.cowboy.morgan": "Лошадь быстрее на 15%; урон от падения снижен на 35%.",
+  "tooltip.cowboy.sheriff": "Сопротивление I при здоровье не выше половины.",
+  "message.cowboy.bandit_shout.0": "Чёрт! Руки на виду!",
+  "message.cowboy.bandit_shout.1": "Эта дорога теперь наша!",
+  "message.cowboy.bandit_shout.2": "Бросай ценности, незнакомец!",
+  "message.cowboy.bandit_shout.3": "Эй! Ты свернул не на ту тропу!",
+  "advancements.cowboy.morgan.title": "Морган бы одобрил",
+  "advancements.cowboy.morgan.description": "Создайте шляпу, напоминающую о легендарном стрелке.",
+  "advancements.cowboy.collection.title": "Хороший, плохой, злой",
+  "advancements.cowboy.collection.description": "Соберите все три ковбойские шляпы.",
+  "advancements.cowboy.bounty.title": "Особо опасен",
+  "advancements.cowboy.bounty.description": "Победите бандита с Дикого Запада."
+}

@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": { "item": "cowboy:sheriff_hat" },
+    "title": { "translate": "advancements.cowboy.collection.title" },
+    "description": { "translate": "advancements.cowboy.collection.description" },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "cowboy:morgan_would_approve",
+  "criteria": {
+    "prospector": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [{ "items": ["cowboy:prospector_hat"] }] }
+    },
+    "morgan": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [{ "items": ["cowboy:morgan_hat"] }] }
+    },
+    "sheriff": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [{ "items": ["cowboy:sheriff_hat"] }] }
+    }
+  },
+  "requirements": [["prospector"], ["morgan"], ["sheriff"]]
+}

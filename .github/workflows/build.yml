@@ -1,0 +1,81 @@
+name: Build
+
+on:
+  push:
+    branches:
+      - main
+      - "feature/**"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Python 3
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Validate JSON and PNG resources
+        run: python tools/verify_assets.py
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.8"
+
+      - name: Build mod and optional TaCZ pack
+        run: gradle build --no-daemon
+
+      - name: Verify built archives
+        run: python tools/verify_artifacts.py
+
+      - name: Dedicated-server startup smoke test
+        run: python tools/server_smoke.py
+
+      - name: Publish the compiled JAR into the repository
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        env:
+          BRANCH_NAME: ${{ github.ref_name }}
+        run: |
+          mkdir -p releases
+          cp build/libs/wildwest-0.1.1.jar releases/wildwest-0.1.1.jar
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add releases/wildwest-0.1.1.jar
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish Wild West 0.1.1 JAR [skip ci]"
+            git push origin "HEAD:${BRANCH_NAME}"
+          fi
+
+      - name: Upload the Minecraft mod JAR only
+        uses: actions/upload-artifact@v4
+        with:
+          name: wildwest-0.1.1.jar
+          path: build/libs/wildwest-0.1.1.jar
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Show download instructions
+        run: |
+          {
+            echo "## Wild West 0.1.1 — готовый мод"
+            echo ""
+            echo "Скачай единственный артефакт **wildwest-0.1.1.jar** внизу страницы этого запуска Actions."
+            echo "GitHub упаковывает Actions-артефакты в ZIP; внутри находится только один файл `wildwest-0.1.1.jar`."
+            echo ""
+            echo "Извлеки JAR и положи его в папку `mods` Minecraft Forge 1.20.1."
+          } >> "$GITHUB_STEP_SUMMARY"

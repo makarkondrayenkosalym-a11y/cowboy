@@ -1,0 +1,77 @@
+buildscript {
+    repositories {
+        maven { url = 'https://maven.minecraftforge.net' }
+        mavenCentral()
+    }
+    dependencies {
+        classpath group: 'net.minecraftforge.gradle', name: 'ForgeGradle', version: '6.0.+'
+    }
+}
+
+apply plugin: 'net.minecraftforge.gradle'
+apply plugin: 'eclipse'
+apply plugin: 'maven-publish'
+
+version = '0.1.1'
+group = 'ru.makarkondrayenkosalym.cowboy'
+base.archivesName = 'wildwest'
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(17)
+}
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+    copyIdeResources = true
+
+    runs {
+        client {
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'info'
+            mods { cowboy { source sourceSets.main } }
+        }
+        server {
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'info'
+            mods { cowboy { source sourceSets.main } }
+        }
+    }
+}
+
+repositories { mavenCentral() }
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.2.0'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.named('jar', Jar).configure {
+    manifest {
+        attributes([
+                'Specification-Title'     : 'wildwest',
+                'Specification-Vendor'    : 'makarkondrayenkosalym-a11y',
+                'Specification-Version'   : '1',
+                'Implementation-Title'    : project.name,
+                'Implementation-Version' : project.version,
+                'Implementation-Vendor'  : 'makarkondrayenkosalym-a11y'
+        ])
+    }
+    finalizedBy 'reobfJar'
+}
+
+tasks.register('packageTaczGunpack', Zip) {
+    group = 'distribution'
+    description = 'Packages the optional TaCZ revolver gun pack as a separate ZIP.'
+    archiveFileName = 'WildWest-TaCZ-Gunpack.zip'
+    destinationDirectory = layout.buildDirectory.dir('distributions')
+    from('integrations/tacz/frontier_gunpack')
+}
+
+tasks.named('build') {
+    dependsOn tasks.named('packageTaczGunpack')
+}

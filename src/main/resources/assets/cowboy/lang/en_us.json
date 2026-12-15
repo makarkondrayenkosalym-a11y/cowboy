@@ -1,0 +1,19 @@
+{
+  "item.cowboy.prospector_hat": "Prospector Hat",
+  "item.cowboy.morgan_hat": "Morgan's Hat",
+  "item.cowboy.sheriff_hat": "Sheriff's Hat",
+  "entity.cowboy.bandit": "Outlaw",
+  "tooltip.cowboy.prospector": "Grants Luck I while worn.",
+  "tooltip.cowboy.morgan": "Your horse moves 15% faster; fall damage is reduced by 35%.",
+  "tooltip.cowboy.sheriff": "Grants Resistance I while at half health or lower.",
+  "message.cowboy.bandit_shout.0": "Damn it! Hands where I can see them!",
+  "message.cowboy.bandit_shout.1": "This road belongs to us!",
+  "message.cowboy.bandit_shout.2": "Drop your valuables, stranger!",
+  "message.cowboy.bandit_shout.3": "Hey! You picked the wrong trail!",
+  "advancements.cowboy.morgan.title": "Morgan Would Approve",
+  "advancements.cowboy.morgan.description": "Craft the hat of a legendary gunslinger.",
+  "advancements.cowboy.collection.title": "The Good, the Bad and the Ugly",
+  "advancements.cowboy.collection.description": "Collect all three cowboy hats.",
+  "advancements.cowboy.bounty.title": "Wanted: Dead or Alive",
+  "advancements.cowboy.bounty.description": "Defeat an outlaw from the Old West."
+}

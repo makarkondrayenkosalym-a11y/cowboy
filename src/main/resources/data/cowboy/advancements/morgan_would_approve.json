@@ -1,0 +1,18 @@
+{
+  "display": {
+    "icon": { "item": "cowboy:morgan_hat" },
+    "title": { "translate": "advancements.cowboy.morgan.title" },
+    "description": { "translate": "advancements.cowboy.morgan.description" },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "minecraft:adventure/root",
+  "criteria": {
+    "crafted_morgan_hat": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": { "recipe": "cowboy:morgan_hat" }
+    }
+  }
+}

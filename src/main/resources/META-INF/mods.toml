@@ -1,0 +1,26 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="cowboy"
+version="${file.jarVersion}"
+displayName="Wild West: Dust & Lead"
+authors="makarkondrayenkosalym-a11y"
+description='''
+A standalone western-themed mod with wearable cowboy hats, outlaw horse riders and rare encounters in warm biomes.
+'''
+
+[[dependencies.cowboy]]
+modId="forge"
+mandatory=true
+versionRange="[47.2.0,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.cowboy]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.20.2)"
+ordering="NONE"
+side="BOTH"

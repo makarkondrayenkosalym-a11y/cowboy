@@ -1,0 +1,8 @@
+{
+  "name": "cowboy.gun.frontier_revolver.name",
+  "display": "cowboy:frontier_revolver_display",
+  "data": "cowboy:frontier_revolver_data",
+  "tooltip": "cowboy.gun.frontier_revolver.desc",
+  "type": "pistol",
+  "sort": 80
+}
